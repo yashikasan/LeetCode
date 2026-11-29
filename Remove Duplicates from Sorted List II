@@ -1,0 +1,56 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* deleteDuplicates(ListNode* head) 
+    {
+        if(head == NULL){
+            return head;
+        }
+        ListNode *dumy = NULL;
+        ListNode *slow = head;
+        
+        //int temp = head->val;
+        while(slow!= NULL)
+        {
+            ListNode *fast = slow->next;
+            //fast =slow->next;
+            if(fast != NULL && fast->val == slow->val)
+            {
+                //dumy = dumy->next;
+                while(fast!= NULL && fast->val == slow->val)
+                {
+                    fast = fast->next;
+                }
+                if(slow == head)
+                {
+                    head = fast;
+                }
+                else{
+                    dumy->next = fast;
+                }
+                slow=fast;
+            }
+
+            else
+            {
+                dumy=slow;
+                slow = slow->next;
+                //fast = slow->next;
+            }
+            // if(head->val == head->next->val)
+            // {
+            //     head = head->next;
+            // }
+        }
+        return head;
+    }
+};
